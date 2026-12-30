@@ -179,6 +179,17 @@ select {
     border-left-color: #2b8a3e;
 }
 
+.area-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: bold;
+    color: var(--marinos-blue);
+    background-color: #e6eef8;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+
 .menu-name {
     font-size: 1.05rem;
     font-weight: bold;
