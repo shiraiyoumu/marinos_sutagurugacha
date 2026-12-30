@@ -2,13 +2,42 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>マリノススタグルガチャ</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>マリノススタグルガチャ</h1>
-    <button id="gacha-button">ガチャを回す！</button>
-    <div id="result"></div>
+    <div class="container">
+        <header>
+            <div class="tricolor-bar"></div>
+            <h1>マリノススタグルガチャ</h1>
+            <p class="subtitle">今日の日産スタジアムで何食べる？</p>
+        </header>
+
+        <section class="controls">
+            <div class="control-group">
+                <label>予算コース</label>
+                <div class="budget-options">
+                    <button type="button" class="budget-btn" data-budget="1000">1,000円</button>
+                    <button type="button" class="budget-btn active" data-budget="2000">2,000円</button>
+                    <button type="button" class="budget-btn" data-budget="3000">3,000円</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="category-select">気分の絞り込み</label>
+                <select id="category-select">
+                    <option value="all">すべてから選ぶ</option>
+                    <option value="food">ごはん・ガッツリ系のみ</option>
+                    <option value="with-sweets">スイーツ・ドリンクも混ぜる</option>
+                </select>
+            </div>
+        </section>
+
+        <button id="gacha-button" class="main-btn">ガチャを回す！</button>
+
+        <div id="result" class="result-area"></div>
+    </div>
 
     <script src="script.js"></script>
 </body>
