@@ -1,15 +1,232 @@
+:root {
+    --marinos-blue: #004098;
+    --marinos-navy: #002b66;
+    --marinos-red: #e60012;
+    --bg-color: #f4f6fa;
+    --card-bg: #ffffff;
+    --text-color: #222222;
+    --muted-color: #666666;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    padding: 16px;
+}
+
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 43, 102, 0.12);
+    padding-bottom: 24px;
+}
+
+.tricolor-bar {
+    height: 8px;
+    background: linear-gradient(90deg, var(--marinos-blue) 0%, var(--marinos-blue) 33.3%, #ffffff 33.3%, #ffffff 66.6%, var(--marinos-red) 66.6%, var(--marinos-red) 100%);
+}
+
+header {
     text-align: center;
-    margin-top: 50px;
+    background-color: var(--marinos-blue);
+    color: #ffffff;
+    padding-bottom: 20px;
 }
 
-button {
-    padding: 10px 20px;
-    font-size: 20px;
+header h1 {
+    font-size: 1.6rem;
+    padding: 20px 16px 4px;
+    letter-spacing: 0.04em;
 }
 
-#result {
-    margin-top: 20px;
-    font-size: 18px;
+.subtitle {
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.controls {
+    padding: 20px 20px 8px;
+}
+
+.control-group {
+    margin-bottom: 16px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--marinos-navy);
+    margin-bottom: 8px;
+}
+
+.budget-options {
+    display: flex;
+    gap: 8px;
+}
+
+.budget-btn {
+    flex: 1;
+    padding: 10px 4px;
+    border: 2px solid #d0d7e2;
+    background: #ffffff;
+    color: var(--text-color);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.budget-btn.active {
+    border-color: var(--marinos-blue);
+    background-color: var(--marinos-blue);
+    color: #ffffff;
+}
+
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #d0d7e2;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    color: var(--text-color);
+}
+
+.main-btn {
+    display: block;
+    width: calc(100% - 40px);
+    margin: 8px auto 0;
+    padding: 14px 20px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--marinos-red), #c4000f);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(230, 0, 18, 0.3);
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+.main-btn:active {
+    transform: scale(0.97);
+}
+
+.main-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.result-area {
+    padding: 20px 20px 0;
+}
+
+.rolling-box {
+    text-align: center;
+    padding: 28px 16px;
+    background: #eef2f8;
+    border-radius: 12px;
+    border: 2px dashed var(--marinos-blue);
+}
+
+.rolling-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--marinos-blue);
+    margin-top: 8px;
+}
+
+.result-title {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--marinos-navy);
+    margin-bottom: 12px;
+}
+
+.menu-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-card {
+    background: #f9fbff;
+    border-left: 5px solid var(--marinos-blue);
+    border-radius: 8px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.menu-card.sweets {
+    border-left-color: var(--marinos-red);
+}
+
+.menu-card.drink {
+    border-left-color: #2b8a3e;
+}
+
+.menu-name {
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.menu-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--muted-color);
+}
+
+.menu-price {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.total-box {
+    margin-top: 16px;
+    padding: 12px;
+    background: var(--marinos-navy);
+    color: #ffffff;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.total-price {
+    font-size: 1.3rem;
+}
+
+.share-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 12px;
+    padding: 12px;
+    background-color: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.share-btn:hover {
+    opacity: 0.85;
 }
