@@ -47,6 +47,9 @@ const menu = [
     { menu: "アサイービューティーボウル", price: 1200, shop: "THE_B", area: "トリコロールポート", category: "sweets" }
 ];
 
+// サービスのURL（将来的にドメインを変えた場合はここだけ変更すればOK）
+const SERVICE_URL = "https://fmarinos-sutagurugacha.com/marinos_sutagurugacha/";
+
 let selectedBudget = 2000;
 
 const budgetButtons = document.querySelectorAll(".budget-btn");
@@ -119,7 +122,7 @@ function renderResult(selectedItems, total) {
     `).join("");
 
     const shareItemsText = selectedItems.map(item => `・${item.menu}（${item.shop} / ${item.area}）`).join("\n");
-    const shareText = `【マリノススタグルガチャ結果】\n予算${selectedBudget.toLocaleString()}円コース\n${shareItemsText}\n合計：${total.toLocaleString()}円\n#fmarinos #マリノススタグルガチャ`;
+    const shareText = `今日のマリノススタグルはこれで決まり！🔵⚪️🔴\n\n予算${selectedBudget.toLocaleString()}円コースの結果👇\n${shareItemsText}\n合計：${total.toLocaleString()}円\n\nあなたも回してみる👇\n${SERVICE_URL}\n#fmarinos #マリノススタグルガチャ`;
     const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
     resultDiv.innerHTML = `
