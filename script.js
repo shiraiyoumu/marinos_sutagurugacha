@@ -51,8 +51,11 @@ const menu = [
 const SERVICE_URL = "https://fmarinos-sutagurugacha.com/marinos_sutagurugacha/";
 
 let selectedBudget = 2000;
+let isCustomBudget = false;
 
 const budgetButtons = document.querySelectorAll(".budget-btn");
+const customBudgetWrapper = document.getElementById("custom-budget-wrapper");
+const customBudgetInput = document.getElementById("custom-budget-input");
 const areaSelect = document.getElementById("area-select");
 const categorySelect = document.getElementById("category-select");
 const gachaButton = document.getElementById("gacha-button");
@@ -62,12 +65,20 @@ budgetButtons.forEach(btn => {
     btn.addEventListener("click", () => {
         budgetButtons.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        selectedBudget = Number(btn.dataset.budget);
+
+        if (btn.dataset.budget === "custom") {
+            isCustomBudget = true;
+            customBudgetWrapper.style.display = "flex";
+            customBudgetInput.focus();
+        } else {
+            isCustomBudget = false;
+            customBudgetWrapper.style.display = "none";
+            selectedBudget = Number(btn.dataset.budget);
+        }
     });
 });
 
 function pickMenu(targetBudget, area, mode) {
-    const tolerance = targetBudget <= 1000 ? 300 : 500;
     let pool = [...menu];
 
     if (area !== "all") {
@@ -78,13 +89,15 @@ function pickMenu(targetBudget, area, mode) {
         pool = pool.filter(item => item.category === "food");
     }
 
-    const shuffled = pool.sort(() => Math.random() - 0.5);
+    // 予算内の商品だけを候補にし、シャッフルする
+    const affordable = pool.filter(item => item.price <= targetBudget);
+    const shuffled = affordable.sort(() => Math.random() - 0.5);
     const selectedItems = [];
     let total = 0;
 
     if (mode === "with-sweets") {
         const extras = shuffled.filter(item => item.category === "sweets" || item.category === "drink");
-        if (extras.length > 0 && extras[0].price <= targetBudget + tolerance) {
+        if (extras.length > 0 && extras[0].price <= targetBudget) {
             selectedItems.push(extras[0]);
             total += extras[0].price;
         }
@@ -92,19 +105,16 @@ function pickMenu(targetBudget, area, mode) {
 
     for (const item of shuffled) {
         if (selectedItems.includes(item)) continue;
-        if (total + item.price <= targetBudget + tolerance) {
+        if (total + item.price <= targetBudget) {
             selectedItems.push(item);
             total += item.price;
-        }
-        if (total >= targetBudget - tolerance) {
-            break;
         }
     }
 
     return { selectedItems, total };
 }
 
-function renderResult(selectedItems, total) {
+function renderResult(selectedItems, total, budget) {
     if (selectedItems.length === 0) {
         resultDiv.innerHTML = `<p style="text-align:center;">条件に合う組み合わせが見つかりませんでした。予算やエリアを変えてもう一度回してみてください！</p>`;
         return;
@@ -122,7 +132,7 @@ function renderResult(selectedItems, total) {
     `).join("");
 
     const shareItemsText = selectedItems.map(item => `・${item.menu}（${item.shop} / ${item.area}）`).join("\n");
-    const shareText = `今日のマリノススタグルはこれで決まり！🔵⚪️🔴\n\n予算${selectedBudget.toLocaleString()}円コースの結果👇\n${shareItemsText}\n合計：${total.toLocaleString()}円\n\nあなたも回してみる👇\n${SERVICE_URL}\n#fmarinos #マリノススタグルガチャ`;
+    const shareText = `今日のマリノススタグルはこれで決まり！🔵⚪️🔴\n\n予算${budget.toLocaleString()}円コースの結果👇\n${shareItemsText}\n合計：${total.toLocaleString()}円\n\nあなたも回してみる👇\n${SERVICE_URL}\n#fmarinos #マリノススタグルガチャ`;
     const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
     resultDiv.innerHTML = `
@@ -139,6 +149,17 @@ function renderResult(selectedItems, total) {
 }
 
 gachaButton.addEventListener("click", () => {
+    let activeBudget = selectedBudget;
+
+    if (isCustomBudget) {
+        const inputVal = Number(customBudgetInput.value);
+        if (!inputVal || inputVal < 450) {
+            resultDiv.innerHTML = `<p style="text-align:center; color:#e60012; font-weight:bold;">450円以上の金額を入力してください。</p>`;
+            return;
+        }
+        activeBudget = inputVal;
+    }
+
     const area = areaSelect.value;
     const mode = categorySelect.value;
     gachaButton.disabled = true;
@@ -158,8 +179,8 @@ gachaButton.addEventListener("click", () => {
 
         if (count >= maxCount) {
             clearInterval(timer);
-            const { selectedItems, total } = pickMenu(selectedBudget, area, mode);
-            renderResult(selectedItems, total);
+            const { selectedItems, total } = pickMenu(activeBudget, area, mode);
+            renderResult(selectedItems, total, activeBudget);
             gachaButton.disabled = false;
         }
     }, 80);
