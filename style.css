@@ -271,43 +271,73 @@ select {
     opacity: 0.85;
 }
 
-/* 読み物コンテンツ用スタイル */
+/* 折りたたみ（アコーディオン） */
 .content-section {
-    padding: 24px 20px 8px;
+    padding: 16px 20px 8px;
     margin-top: 16px;
-    border-top: 2px solid var(--border-light);
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-.info-card {
+.info-accordion {
     background: #f9fbff;
     border: 1px solid var(--border-light);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.info-accordion summary {
+    padding: 12px 14px;
     font-size: 0.9rem;
-}
-
-.info-card h2 {
-    font-size: 1.05rem;
-    color: var(--marinos-blue);
-    border-bottom: 2px solid var(--marinos-blue);
-    padding-bottom: 6px;
-    margin-bottom: 12px;
-}
-
-.info-card h3 {
-    font-size: 0.95rem;
+    font-weight: bold;
     color: var(--marinos-navy);
-    margin: 12px 0 4px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.info-card p {
-    margin-bottom: 8px;
+.info-accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+.info-accordion summary::after {
+    content: "＋";
+    color: var(--marinos-blue);
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.info-accordion[open] summary {
+    border-bottom: 1px solid var(--border-light);
+    background-color: #eef3fb;
+}
+
+.info-accordion[open] summary::after {
+    content: "−";
+}
+
+.accordion-body {
+    padding: 14px;
+    font-size: 0.85rem;
     color: #333333;
 }
 
+.accordion-body h3 {
+    font-size: 0.9rem;
+    color: var(--marinos-blue);
+    margin: 12px 0 4px;
+}
+
+.accordion-body p {
+    margin-bottom: 8px;
+}
+
 .guide-list {
-    padding-left: 20px;
+    padding-left: 18px;
     margin-bottom: 8px;
 }
 
@@ -333,14 +363,60 @@ select {
 
 .faq-list dd {
     margin: 4px 0 8px 0;
+}
+
+/* about.html（運営者情報・プライバシーポリシー）用 */
+.info-card {
+    background: #f9fbff;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.info-card h2 {
+    font-size: 1.05rem;
+    color: var(--marinos-blue);
+    border-bottom: 2px solid var(--marinos-blue);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+}
+
+.info-card h3 {
+    font-size: 0.92rem;
+    color: var(--marinos-navy);
+    margin: 10px 0 4px;
+}
+
+.info-card p {
+    margin-bottom: 8px;
     color: #333333;
 }
 
 .legal-card {
     background: #f4f6fa;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
 }
 
+.back-btn {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    padding: 12px;
+    background-color: var(--marinos-blue);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.back-btn:hover {
+    opacity: 0.9;
+}
+
+/* フッター */
 .site-footer {
     text-align: center;
     margin-top: 8px;
@@ -353,7 +429,7 @@ select {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .footer-links a {
