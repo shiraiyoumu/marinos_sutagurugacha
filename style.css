@@ -72,12 +72,12 @@ header h1 {
 }
 
 .budget-options {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
 }
 
 .budget-btn {
-    flex: 1;
     padding: 10px 4px;
     border: 2px solid #d0d7e2;
     background: #ffffff;
@@ -93,6 +93,30 @@ header h1 {
     border-color: var(--marinos-blue);
     background-color: var(--marinos-blue);
     color: #ffffff;
+}
+
+.custom-budget-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#custom-budget-input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 2px solid var(--marinos-blue);
+    border-radius: 10px;
+    font-size: 1rem;
+    background-color: #ffffff;
+    color: var(--text-color);
+}
+
+.custom-budget-wrapper .unit {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: var(--marinos-navy);
+    white-space: nowrap;
 }
 
 select {
