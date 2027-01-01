@@ -48,7 +48,7 @@ const menu = [
 ];
 
 // サービスのURL（将来的にドメインを変えた場合はここだけ変更すればOK）
-const SERVICE_URL = "https://fmarinos-sutagurugacha.com/marinos_sutagurugacha/";
+const SERVICE_URL = "https://fmarinos-sutagurugacha.com/";
 
 let selectedBudget = 2000;
 let isCustomBudget = false;
