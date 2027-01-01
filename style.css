@@ -6,6 +6,7 @@
     --card-bg: #ffffff;
     --text-color: #222222;
     --muted-color: #666666;
+    --border-light: #e6eef8;
 }
 
 * {
@@ -14,11 +15,15 @@
     padding: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
     background-color: var(--bg-color);
     color: var(--text-color);
-    line-height: 1.5;
+    line-height: 1.6;
     padding: 16px;
 }
 
@@ -208,7 +213,7 @@ select {
     font-size: 0.72rem;
     font-weight: bold;
     color: var(--marinos-blue);
-    background-color: #e6eef8;
+    background-color: var(--border-light);
     padding: 2px 8px;
     border-radius: 999px;
     margin-bottom: 6px;
@@ -264,4 +269,103 @@ select {
 
 .share-btn:hover {
     opacity: 0.85;
+}
+
+/* 読み物コンテンツ用スタイル */
+.content-section {
+    padding: 24px 20px 8px;
+    margin-top: 16px;
+    border-top: 2px solid var(--border-light);
+}
+
+.info-card {
+    background: #f9fbff;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+}
+
+.info-card h2 {
+    font-size: 1.05rem;
+    color: var(--marinos-blue);
+    border-bottom: 2px solid var(--marinos-blue);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+}
+
+.info-card h3 {
+    font-size: 0.95rem;
+    color: var(--marinos-navy);
+    margin: 12px 0 4px;
+}
+
+.info-card p {
+    margin-bottom: 8px;
+    color: #333333;
+}
+
+.guide-list {
+    padding-left: 20px;
+    margin-bottom: 8px;
+}
+
+.guide-list li {
+    margin-bottom: 6px;
+}
+
+.note {
+    font-size: 0.78rem;
+    color: var(--muted-color);
+    margin-top: 8px;
+}
+
+.faq-list dt {
+    font-weight: bold;
+    color: var(--marinos-navy);
+    margin-top: 10px;
+}
+
+.faq-list dt:first-child {
+    margin-top: 0;
+}
+
+.faq-list dd {
+    margin: 4px 0 8px 0;
+    color: #333333;
+}
+
+.legal-card {
+    background: #f4f6fa;
+    font-size: 0.8rem;
+}
+
+.site-footer {
+    text-align: center;
+    margin-top: 8px;
+    padding: 16px 20px 0;
+    border-top: 1px solid var(--border-light);
+    font-size: 0.82rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: var(--marinos-blue);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.copyright {
+    color: var(--muted-color);
+    font-size: 0.75rem;
 }
